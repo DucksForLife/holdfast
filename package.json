@@ -1,0 +1,23 @@
+{
+  "name": "holdfast",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Book every part of a plan across independent websites, or none of it. An open hold, confirm and undo protocol for the agentic web.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --profile local && node scripts/serve.mjs",
+    "simulate": "node scripts/simulate.mjs",
+    "test:browser": "node scripts/build.mjs --profile local && node --test \"tests/e2e/*.test.mjs\"",
+    "shots": "node scripts/shots.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

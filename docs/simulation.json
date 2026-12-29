@@ -1,0 +1,25 @@
+{
+  "trips": 10000,
+  "rates": {
+    "sniped": 0.05,
+    "broken": 0.01,
+    "lost": 0.02
+  },
+  "results": {
+    "in-turn": {
+      "complete": 7975,
+      "nothing": 581,
+      "half": 1444
+    },
+    "cancel": {
+      "complete": 7830,
+      "nothing": 1148,
+      "half": 1022
+    },
+    "holdfast": {
+      "complete": 8316,
+      "nothing": 1684,
+      "half": 0
+    }
+  }
+}

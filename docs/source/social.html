@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Holdfast link preview</title>
+<style>
+@font-face { font-family: "Bricolage"; src: url("../../src/fonts/bricolage.woff2"); font-weight: 200 800; }
+@font-face { font-family: "Atkinson"; src: url("../../src/fonts/atkinson.woff2"); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; background: #0f2a26; color: #f6faf8; font-family: "Atkinson"; position: relative; overflow: hidden; }
+.name { position: absolute; left: 72px; top: 64px; display: flex; gap: 18px; align-items: center; font: 700 34px "Bricolage"; }
+h1 { position: absolute; left: 72px; top: 158px; width: 560px; font: 700 76px/1.02 "Bricolage"; letter-spacing: -.02em; }
+.sub { position: absolute; left: 72px; bottom: 68px; width: 500px; font-size: 27px; line-height: 1.35; color: #b9d3ca; }
+.rows { position: absolute; left: 690px; top: 138px; width: 600px; display: grid; gap: 34px; }
+.row p { font-size: 24px; color: #b9d3ca; margin-bottom: 10px; }
+.cells { display: flex; gap: 10px; }
+.cells i { width: 78px; height: 72px; border-radius: 10px; background: #234a42; }
+.cells i.no { background: none; border: 2px solid #234a42; }
+.pin { position: absolute; left: 859px; top: 112px; width: 92px; height: 424px; border-radius: 26px; border: 10px solid #f2b01e; }
+</style></head><body>
+<div class="name"><svg width="56" height="56" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#1c433b"/><g stroke="#7fb6a4" stroke-width="7" stroke-linecap="round"><path d="M11 18h34M19 32h34M11 46h36"/></g><rect x="26" y="8" width="13" height="48" rx="6.5" fill="#f2b01e"/></svg>Holdfast</div>
+<h1>Book every part of the day, or none of it.</h1>
+<p class="sub">An open protocol for agents that book across independent websites.</p>
+<div class="rows">
+<div class="row"><p>Venue</p><div class="cells"><i></i><i class="no"></i><i></i><i></i><i class="no"></i><i></i></div></div>
+<div class="row"><p>Lunch</p><div class="cells"><i class="no"></i><i></i><i></i><i class="no"></i><i></i><i></i></div></div>
+<div class="row"><p>Coach</p><div class="cells"><i></i><i></i><i></i><i class="no"></i><i class="no"></i><i></i></div></div>
+</div><div class="pin"></div>
+</body></html>

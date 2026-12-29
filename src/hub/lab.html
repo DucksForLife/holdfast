@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https: {{LOCAL_SOURCES}}; frame-src 'self' https: {{LOCAL_SOURCES}}; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <title>Check a hold desk | Holdfast</title>
+  <meta name="description" content="Test whether a business's hold desk keeps the promises that booking together relies on.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="30" height="30">Holdfast</a>
+    <nav aria-label="Main"><a href="./#planner">Planner</a><a href="./#how">How it works</a><a href="lab.html" aria-current="page">Check a desk</a><a href="{{REPO_URL}}">GitHub</a></nav>
+  </header>
+  <main class="lab">
+    <h1>Does this desk keep its promises?</h1>
+    <p>Booking together works only when every business behaves the same way when things go wrong. This check runs {{CHECK_COUNT}} tests against a live hold desk, in your browser.</p>
+    <p class="fine">It makes a few holds and one booking about 40 days from now, then takes them back. A desk with no undo keeps that one booking, so check a test desk and not a real calendar.</p>
+    <form id="lab-form">
+      <label class="sr" for="lab-url">Address of the business's site</label>
+      <input id="lab-url" type="url" required placeholder="https://business.example/">
+      <button class="primary" id="lab-run">Check this desk</button>
+    </form>
+    <p class="samples" id="samples">Try one:</p>
+    <p class="message" id="lab-message" role="alert"></p>
+    <p class="verdict" id="verdict" role="status"></p>
+    <ol class="checks" id="checks"></ol>
+  </main>
+  <footer class="foot"><p>The same checks run in Node: <a href="{{REPO_URL}}/blob/main/tests/desk.test.mjs">tests/desk.test.mjs</a>.</p></footer>
+</body>
+</html>

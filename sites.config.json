@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/DucksForLife/holdfast",
+  "profiles": {
+    "pages": {
+      "hub": "https://ducksforlife.github.io/holdfast/",
+      "foundry-hall": "https://ducksforlife.github.io/holdfast/foundry-hall/",
+      "longreach-coaches": "https://ducksforlife.github.io/holdfast/longreach-coaches/",
+      "copper-kettle": "https://ducksforlife.github.io/holdfast/copper-kettle/",
+      "signpost-interpreters": "https://ducksforlife.github.io/holdfast/signpost-interpreters/"
+    },
+    "local": {
+      "hub": "http://localhost:4100/",
+      "foundry-hall": "http://127.0.0.1:4101/",
+      "longreach-coaches": "http://127.0.0.1:4102/",
+      "copper-kettle": "http://127.0.0.1:4103/",
+      "signpost-interpreters": "http://127.0.0.1:4104/"
+    }
+  }
+}
