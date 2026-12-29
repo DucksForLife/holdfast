@@ -93,7 +93,7 @@ button, input, select { font: inherit; color: inherit; }
 .k-free { background: var(--weed); } .k-busy { background: #2f544c; height: 3px !important; } .k-match { background: var(--amber); width: 8px !important; height: 18px !important; }
 .board { overflow-x: auto; padding: 20px clamp(20px, 3vw, 36px) 8px; scrollbar-color: #45706666 transparent; }
 .board:focus-visible { outline-offset: -4px; }
-.grid { display: grid; grid-template-columns: 168px repeat(var(--cols), minmax(33px, 1fr)); min-width: max-content; position: relative; }
+.grid { display: grid; grid-template-columns: 168px repeat(var(--cols), minmax(33px, 1fr)); min-width: calc(168px + var(--cols) * 33px); position: relative; }
 .grid .day { grid-column: span 2; text-align: center; font-size: .8rem; line-height: 1.25; color: #b9d2ca; padding-bottom: 10px; }
 .grid .day b { display: block; color: #fff; font: 650 1.02rem var(--display); }
 .grid .name { position: sticky; left: 0; z-index: 2; background: var(--deep); padding: 13px 12px 13px 0; line-height: 1.2; font-weight: 650; font-size: .96rem; }

@@ -105,7 +105,7 @@ export class Coordinator {
     this.plan = {
       id: this.newKey(), slot: match.slot, party, needs, phase: "holding", createdAt: this.now(), log: [],
       legs: match.cells.map((cell) => ({
-        desk: cell.desk, label: cell.label, origin: this.desks.get(cell.desk).origin, key: this.newKey(),
+        desk: cell.desk, label: cell.label, origin: this.desks.get(cell.desk).origin, site: this.desks.get(cell.desk).site, key: this.newKey(),
         offer: cell.option.offer, name: cell.option.name, detail: cell.option.detail,
         priceCents: cell.option.priceCents, terms: cell.terms, state: "asking",
       })),

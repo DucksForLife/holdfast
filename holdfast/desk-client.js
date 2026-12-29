@@ -11,6 +11,8 @@ export class DeskClient {
   /** @param provider {id, label, origin, desk}: desk is the desk page's full URL. */
   constructor(provider, { timeoutMs = 4000, doc = globalThis.document } = {}) {
     Object.assign(this, { id: provider.id, label: provider.label, origin: provider.origin, url: provider.desk });
+    /** The address people see: the folder that holds the desk page. */
+    this.site = new URL(".", provider.desk).href;
     this.timeoutMs = timeoutMs;
     this.doc = doc;
     this.waiting = new Map();
