@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "holdfast"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

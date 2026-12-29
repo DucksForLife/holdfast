@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "foundry_hall"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

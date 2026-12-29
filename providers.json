@@ -1,0 +1,26 @@
+{
+  "providers": [
+    {
+      "id": "https://ducksforlife.github.io/holdfast/foundry-hall/",
+      "label": "Foundry Hall",
+      "origin": "https://ducksforlife.github.io",
+      "desk": "https://ducksforlife.github.io/holdfast/foundry-hall/desk.html"
+    },
+    {
+      "id": "https://ducksforlife.github.io/holdfast/longreach-coaches/",
+      "label": "Longreach Coaches",
+      "origin": "https://ducksforlife.github.io",
+      "desk": "https://ducksforlife.github.io/holdfast/longreach-coaches/desk.html"
+    },
+    {
+      "id": "https://ducksforlife.github.io/holdfast/copper-kettle/",
+      "label": "Copper Kettle Kitchen",
+      "origin": "https://ducksforlife.github.io",
+      "desk": "https://ducksforlife.github.io/holdfast/copper-kettle/desk.html"
+    }
+  ],
+  "sample": {
+    "label": "Signpost Interpreters",
+    "site": "https://ducksforlife.github.io/holdfast/signpost-interpreters/"
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: ; frame-src 'self' https: ; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <title>Signpost Interpreters</title>
+  <meta name="description" content="Pairs of sign language interpreters for talks, tours and workshops.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="assistant/assistant.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-text">
+      <p class="mark">Signpost Interpreters</p>
+      <h1>Say it with both hands.</h1>
+      <p>Two interpreters, side by side, for a talk, a tour or a workshop. They take turns, so the last half hour is as clear as the first.</p>
+    </div>
+    <div class="art"><svg viewBox="0 0 600 400" role="img" aria-label="Two interpreters signing side by side"><g><circle cx="190" cy="128" r="50" fill="#f6c9a5"/><path d="M140 122c0-74 104-74 102 0-26-10-34-26-40-34-12 20-34 32-62 34z" fill="#1f1444"/><path d="M96 400V290c0-60 40-92 94-92s94 32 94 92v110z" fill="#1f1444"/><path d="M116 320l66-34M264 330l-52-62" stroke="#8ff0c0" stroke-width="30" stroke-linecap="round"/><circle cx="192" cy="280" r="20" fill="#f6c9a5"/><circle cx="206" cy="258" r="20" fill="#f6c9a5"/></g><g><circle cx="410" cy="128" r="50" fill="#8a5a3c"/><path d="M360 128c-6-80 106-80 100 0l-8 30c0-40-10-54-20-60-20 10-46 8-60 2z" fill="#0f0a24"/><path d="M316 400V290c0-60 40-92 94-92s94 32 94 92v110z" fill="#8ff0c0"/><path d="M336 330l30-88M484 330l-30-88" stroke="#1f1444" stroke-width="30" stroke-linecap="round"/><circle cx="368" cy="232" r="21" fill="#8a5a3c"/><circle cx="452" cy="232" r="21" fill="#8a5a3c"/></g></svg></div>
+  </header>
+  <main>
+    <section aria-labelledby="offers-title">
+      <h2 id="offers-title">One simple offer</h2>
+      <ul id="offers" class="offers"></ul>
+    </section>
+    <section class="split">
+      <div aria-labelledby="dates-title">
+        <h2 id="dates-title">Free times</h2>
+        <p><label>For <input id="party" type="number" min="1" max="200" value="30"> people, over the next two weeks</label></p>
+        <div id="dates" class="dates"></div>
+      </div>
+      <div aria-labelledby="facts-title">
+        <h2 id="facts-title">Good to know</h2>
+        <dl id="facts" class="facts"></dl>
+        <h2 id="desk-title">Hold desk</h2>
+        <p>Planners such as <a href="https://ducksforlife.github.io/holdfast/">Holdfast</a> can keep a slot here for 15 minutes, for free. A booking can be undone for free for 24 hours.</p>
+        <ul id="desk" class="desk"></ul>
+        <p><button type="button" id="clear" class="plain" hidden>Clear these demo records</button></p>
+      </div>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Signpost Interpreters</h2>
+      <p>Ask about prices, access and free times. Your messages go to the AI provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The rest of the page still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>Signpost Interpreters is a made-up business for a <a href="https://github.com/DucksForLife/holdfast">hackathon demo</a>. Nothing is really booked or paid.</p></footer>
+</body>
+</html>

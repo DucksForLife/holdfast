@@ -1,0 +1,84 @@
+{
+  "brand": "Holdfast Assistant",
+  "networks": [
+    {
+      "name": "holdfast",
+      "front_man": "holdfast_planner",
+      "hocon": "./holdfast.network.json",
+      "description": "Plan a group day across independent businesses, then book all of it or none of it.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "38 pupils, step-free, with vegan and nut-free lunches. When could we go in the next three weeks?",
+        "Hold the cheapest one.",
+        "Book it.",
+        "Does the hall have a hearing loop?",
+        "What happens if the coach company says no?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://ducksforlife.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the businesses in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "holdfast",
+    "front_man": "holdfast_planner",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b3d37"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "holdfast",
+        "front_man": "holdfast_planner",
+        "aliases": [
+          "holdfast",
+          "holdfast_planner"
+        ],
+        "url": "holdfast"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workbench",
+      "search_dates",
+      "hold_plan",
+      "release_plan",
+      "confirm_plan",
+      "undo_plan",
+      "settle_plan"
+    ]
+  }
+}

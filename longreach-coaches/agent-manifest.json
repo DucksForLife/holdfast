@@ -1,0 +1,80 @@
+{
+  "brand": "Longreach Coaches Assistant",
+  "networks": [
+    {
+      "name": "longreach_coaches",
+      "front_man": "longreach_desk",
+      "hocon": "./longreach_coaches.network.json",
+      "description": "Ask Longreach Coaches about prices, access, free times and booking terms.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What do you offer, and what does it cost?",
+        "Are you free for 30 people next week?",
+        "Can I cancel after booking?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "longreach_coaches",
+    "front_man": "longreach_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14407a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "longreach_coaches",
+        "front_man": "longreach_desk",
+        "aliases": [
+          "longreach_coaches",
+          "longreach_desk"
+        ],
+        "url": "longreach_coaches"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_offers",
+      "check_dates"
+    ]
+  },
+  "x-holdfast": {
+    "version": "0.1",
+    "desk": "./desk.html",
+    "role": "Transport"
+  }
+}

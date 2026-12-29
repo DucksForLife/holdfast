@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "longreach_coaches"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

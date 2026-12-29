@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "signpost_interpreters"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: ; frame-src 'self' https: ; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <title>Copper Kettle Kitchen</title>
+  <meta name="description" content="Lunches for groups, packed in crates or served hot.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="assistant/assistant.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-text">
+      <p class="mark">Copper Kettle Kitchen</p>
+      <h1>Lunch for the whole class</h1>
+      <p>We cook for ten people or for ninety, and we label every box, so the child with the allergy eats at the same table as everyone else.</p>
+    </div>
+    <div class="art"><svg viewBox="0 0 600 400" role="img" aria-label="A copper kettle steaming beside a stack of labelled lunch boxes"><path d="M0 356h600v44H0z" fill="#7a3b5e"/><path d="M70 230c0 84 40 126 120 126s120-42 120-126z" fill="#b34a28"/><path d="M302 262c44 0 40-58 84-64l-6-22c-54 6-50 60-90 62z" fill="#b34a28"/><rect x="56" y="210" width="268" height="24" rx="12" fill="#8d3517"/><path d="M104 208c0-110 172-110 172 0" fill="none" stroke="#35182a" stroke-width="14" stroke-linecap="round"/><circle cx="190" cy="198" r="13" fill="#35182a"/><path d="M396 160c-18-22 18-36 0-60M424 148c-18-22 18-36 0-60" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><g><rect x="400" y="292" width="160" height="64" rx="9" fill="#fff"/><rect x="412" y="222" width="136" height="64" rx="9" fill="#fff"/></g><g fill="#7a3b5e"><rect x="430" y="314" width="66" height="9" rx="4"/><rect x="430" y="330" width="42" height="9" rx="4"/><rect x="440" y="244" width="58" height="9" rx="4"/><rect x="440" y="260" width="36" height="9" rx="4"/></g><circle cx="532" cy="324" r="12" fill="#4d8a4a"/><circle cx="522" cy="254" r="12" fill="#4d8a4a"/></svg></div>
+  </header>
+  <main>
+    <section aria-labelledby="offers-title">
+      <h2 id="offers-title">Two lunches</h2>
+      <ul id="offers" class="offers"></ul>
+    </section>
+    <section class="split">
+      <div aria-labelledby="dates-title">
+        <h2 id="dates-title">Free times</h2>
+        <p><label>For <input id="party" type="number" min="1" max="200" value="30"> people, over the next two weeks</label></p>
+        <div id="dates" class="dates"></div>
+      </div>
+      <div aria-labelledby="facts-title">
+        <h2 id="facts-title">Good to know</h2>
+        <dl id="facts" class="facts"></dl>
+        <h2 id="desk-title">Hold desk</h2>
+        <p>Planners such as <a href="https://ducksforlife.github.io/holdfast/">Holdfast</a> can keep a slot here for 30 minutes, for free. A booking can be undone for free for 24 hours.</p>
+        <ul id="desk" class="desk"></ul>
+        <p><button type="button" id="clear" class="plain" hidden>Clear these demo records</button></p>
+      </div>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Copper Kettle Kitchen</h2>
+      <p>Ask about prices, access and free times. Your messages go to the AI provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The rest of the page still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>Copper Kettle Kitchen is a made-up business for a <a href="https://github.com/DucksForLife/holdfast">hackathon demo</a>. Nothing is really booked or paid.</p></footer>
+</body>
+</html>

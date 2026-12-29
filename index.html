@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https: ; frame-src 'self' https: ; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <title>Holdfast: book every part of the day, or none of it</title>
+  <meta name="description" content="Plan a group day out across independent businesses. Holdfast holds every part first, confirms them together, and undoes everything if one falls through.">
+  <meta property="og:title" content="Holdfast">
+  <meta property="og:description" content="Book every part of the day, or none of it. An open protocol for agents that book across independent websites.">
+  <meta property="og:image" content="https://ducksforlife.github.io/holdfast/social.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant/assistant.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#planner">Skip to the planner</a>
+  <header class="top">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="30" height="30">Holdfast</a>
+    <nav aria-label="Main">
+      <a href="#planner">Planner</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#how">How it works</a>
+      <a href="lab.html">Check a desk</a>
+      <a href="https://github.com/DucksForLife/holdfast">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Book every part of the day, or none of it.</h1>
+      <div class="hero-side">
+        <p>A school trip needs a hall, a coach and lunch at the same time, from three businesses that have never met. Holdfast holds all three for free, then confirms them together. If one falls through, the rest are undone.</p>
+        <p class="hero-actions">
+          <button type="button" id="demo" class="primary">Watch one fall through</button>
+          <a class="quiet" href="#planner">Plan a day yourself</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="planner" class="planner" aria-labelledby="planner-title">
+      <h2 id="planner-title" class="sr">Planner</h2>
+      <form id="brief" class="brief">
+        <p class="sentence">
+          <span>A day out for</span>
+          <label><span class="sr">Number of people</span><input id="party" name="party" type="number" min="1" max="200" value="38" required></label>
+          <span>people, between</span>
+          <label><span class="sr">First date</span><input id="from" name="from" type="date" required></label>
+          <span>and</span>
+          <label><span class="sr">Last date</span><input id="to" name="to" type="date" required></label>
+        </p>
+        <fieldset class="needs">
+          <legend>The group needs</legend>
+          <div id="needs"></div>
+        </fieldset>
+        <div class="who">
+          <h3>Who is asked</h3>
+          <ul id="providers"></ul>
+          <details class="add">
+            <summary>Add another business</summary>
+            <p>Any site that publishes a hold desk can join. Paste the address of its folder.</p>
+            <div class="add-row">
+              <label for="provider-url" class="sr">Address of the business's site</label>
+              <input id="provider-url" type="url" placeholder="https://business.example/">
+              <button type="button" id="add-provider">Add</button>
+            </div>
+            <button type="button" id="add-sample" class="link">Try it with Signpost Interpreters</button>
+            <p id="add-message" class="message" role="status"></p>
+          </details>
+        </div>
+        <div class="brief-end">
+          <button class="primary" id="search">Ask for free dates</button>
+          <p class="fine">Sends these businesses your dates, group size and needs. No names, nothing personal.</p>
+        </div>
+        <p id="brief-message" class="message" role="alert"></p>
+      </form>
+
+      <div class="board-wrap">
+        <div class="board-head">
+          <h3 id="board-title">Where the free times line up</h3>
+          <ul class="legend" aria-hidden="true">
+            <li><i class="k-free"></i>Free</li><li><i class="k-busy"></i>Not free</li><li><i class="k-match"></i>Everyone is free</li>
+          </ul>
+        </div>
+        <div id="board" class="board" tabindex="0" role="region" aria-labelledby="board-title"></div>
+        <p id="board-note" class="board-note" role="status"></p>
+      </div>
+
+      <div id="plan" class="plan" hidden></div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <h2 id="assistant-heading">Or just say what you need</h2>
+        <p>The assistant uses the same planner as the buttons above, and you see every change on the board. It can also ask each business's own agents, such as whether the hall has a hearing loop.</p>
+        <p class="fine">Your messages and this page's plan go to the AI provider you choose in the settings below. You agree in a separate window before anything is held or booked.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The planner above still works.</p>
+      </div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <h2 id="how-title">Why half a booking is worse than none</h2>
+      <p class="lead">An agent that books three sites one after another can pay for a hall and then find that the last coach has gone. No single business did anything wrong, and nobody on the open web is in charge of the whole day. Holdfast gives independent sites a small shared promise instead of a central platform.</p>
+      <ol class="steps">
+        <li><h3>Hold</h3><p>Each business keeps its slot for a few minutes, for free. A hold ends by itself, so nobody has to remember to let go.</p></li>
+        <li><h3>Agree</h3><p>You see one page with every business, price and undo time. One decision covers the whole day.</p></li>
+        <li><h3>Confirm, easiest to undo first</h3><p>The booking with no way back goes last. Until then, everything before it can still be undone for free.</p></li>
+        <li><h3>Never guess</h3><p>When a reply goes missing, Holdfast asks what happened. It does not book again and hope.</p></li>
+      </ol>
+
+      <div class="proof">
+        <div>
+          <h3>10,000 trips, same bad luck</h3>
+          <p>We ran three ways of booking against the same simulated failures: for each business, a 5% chance that the slot is taken first, 1% that a booking is refused at the last moment, and 2% that a reply is lost.</p>
+          <p class="fine">These rates are our assumptions, not measurements of real businesses. <a href="https://github.com/DucksForLife/holdfast/blob/main/scripts/simulate.mjs">Change them and run it yourself</a>.</p>
+        </div>
+        <table class="sim">
+          <caption>Trips that ended half booked</caption>
+          <tbody><tr><th scope="row">Book in turn</th><td><span class="bar"><i style="width:70.0%"></i>14.4%</span></td></tr><tr><th scope="row">Book in turn, then cancel what it can</th><td><span class="bar"><i style="width:49.5%"></i>10.2%</span></td></tr><tr><th scope="row">Holdfast</th><td><span class="bar"><i style="width:0.0%"></i>0%</span></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="business" class="business" aria-labelledby="business-title">
+      <div>
+        <h2 id="business-title">Run a business? Add a hold desk</h2>
+        <p>A desk is one page on your own site. It answers seven short messages, and your prices, calendar and rules stay in your own code. You choose which sites may book.</p>
+        <p class="hero-actions"><a class="button" href="lab.html">Check a desk</a> <a class="quiet" href="https://github.com/DucksForLife/holdfast/blob/main/PROTOCOL.md">Read the protocol</a></p>
+      </div>
+      <pre aria-label="Example code"><code>import { HoldDesk, BrowserStore } from "./holdfast/desk.js";
+import { serveDesk } from "./holdfast/desk-port.js";
+import { business } from "./business.js";
+
+const desk = new HoldDesk(business, {
+  store: new BrowserStore(business.id),
+});
+
+serveDesk(desk, { callers: ["https://ducksforlife.github.io"] });</code></pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>The businesses here are made up, and nothing is really booked or paid. Their calendars live in your browser.</p>
+    <p><a href="https://github.com/DucksForLife/holdfast">Source code</a>, Apache 2.0. Built for the Open Agentic Web Challenge.</p>
+  </footer>
+</body>
+</html>

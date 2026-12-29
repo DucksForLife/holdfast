@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "signpost_interpreters",
+      "front_man": "signpost_desk",
+      "aliases": [
+        "signpost_interpreters",
+        "signpost_desk"
+      ],
+      "url": "signpost_interpreters"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

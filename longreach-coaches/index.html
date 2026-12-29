@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: ; frame-src 'self' https: ; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <title>Longreach Coaches</title>
+  <meta name="description" content="Coaches with a driver for day trips, including one with a wheelchair lift.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="assistant/assistant.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-text">
+      <p class="mark">Longreach Coaches</p>
+      <h1>Everyone on board, wheels included.</h1>
+      <p>Day trips with a driver who knows the back roads. One of our coaches has a lift, so nobody has to watch it leave.</p>
+    </div>
+    <div class="art"><svg viewBox="0 0 600 400" role="img" aria-label="A yellow coach with its wheelchair lift lowered"><path d="M0 352h600v48H0z" fill="#0f2440"/><path d="M0 374h70M120 374h70M240 374h70M360 374h70M480 374h70" stroke="#ffcf33" stroke-width="5"/><rect x="60" y="120" width="500" height="205" rx="30" fill="#ffcf33"/><g fill="#0f2440"><rect x="88" y="148" width="74" height="76" rx="9"/><rect x="176" y="148" width="74" height="76" rx="9"/><rect x="352" y="148" width="74" height="76" rx="9"/><rect x="440" y="148" width="98" height="76" rx="9"/></g><rect x="264" y="148" width="74" height="177" fill="#ffffff"/><path d="M256 330h92v12h-92z" fill="#ffffff"/><path d="M264 325v12M338 325v12" stroke="#fff" stroke-width="8"/><g fill="none" stroke="#0f2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="297" cy="288" r="23"/><path d="M290 226v36h24l10 34h9M290 242h20"/></g><circle cx="290" cy="207" r="10" fill="#0f2440"/><path d="M60 262h196M346 262h214" stroke="#1d5fb4" stroke-width="14"/><g><circle cx="150" cy="328" r="37" fill="#0f2440"/><circle cx="150" cy="328" r="15" fill="#f1f5fa"/><circle cx="462" cy="328" r="37" fill="#0f2440"/><circle cx="462" cy="328" r="15" fill="#f1f5fa"/></g></svg></div>
+  </header>
+  <main>
+    <section aria-labelledby="offers-title">
+      <h2 id="offers-title">Three coaches</h2>
+      <ul id="offers" class="offers"></ul>
+    </section>
+    <section class="split">
+      <div aria-labelledby="dates-title">
+        <h2 id="dates-title">Free times</h2>
+        <p><label>For <input id="party" type="number" min="1" max="200" value="30"> people, over the next two weeks</label></p>
+        <div id="dates" class="dates"></div>
+      </div>
+      <div aria-labelledby="facts-title">
+        <h2 id="facts-title">Good to know</h2>
+        <dl id="facts" class="facts"></dl>
+        <h2 id="desk-title">Hold desk</h2>
+        <p>Planners such as <a href="https://ducksforlife.github.io/holdfast/">Holdfast</a> can keep a slot here for 15 minutes, for free. A booked trip cannot be undone.</p>
+        <ul id="desk" class="desk"></ul>
+        <p><button type="button" id="clear" class="plain" hidden>Clear these demo records</button></p>
+      </div>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Longreach Coaches</h2>
+      <p>Ask about prices, access and free times. Your messages go to the AI provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The rest of the page still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>Longreach Coaches is a made-up business for a <a href="https://github.com/DucksForLife/holdfast">hackathon demo</a>. Nothing is really booked or paid.</p></footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* Assistant layout, from templates/assistant.css of the agentify-website skill (Apache 2.0).
+   Changed: colors come from each site's own stylesheet, and the dialog at the end is ours. */
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: "Atkinson", system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #14211e;
+  --ns-primary: var(--assistant, #1b3d37);
+  --ns-accent: var(--assistant, #1b3d37);
+  --ns-border: #c4d2cd;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #eef4f2;
+  --ns-muted: #4d605a;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* The question dialog (dialog.js): what happens, where it goes, and two plain answers. */
+.hf-ask { width: min(600px, calc(100vw - 28px)); max-height: 88vh; overflow: auto; border: 0; border-radius: 18px; padding: 28px; background: #fff; color: #14211e; font: 400 17px/1.5 "Atkinson", system-ui, sans-serif; box-shadow: 0 24px 80px rgb(5 25 20 / .4); }
+.hf-ask::backdrop { background: rgb(8 30 26 / .62); }
+body > .hf-ask h2 { font: 700 1.6rem/1.12 var(--display, "Sign"), system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; outline: none; text-transform: none; }
+.hf-ask p { margin: 0; }
+.hf-ask dl { margin: 18px 0; display: grid; grid-template-columns: fit-content(42%) 1fr; }
+.hf-ask dt, .hf-ask dd { margin: 0; padding: 10px 0; border-top: 1px solid #d6e1dd; overflow-wrap: anywhere; }
+.hf-ask dt { font-weight: 650; padding-right: 20px; }
+.hf-ask summary { cursor: pointer; font-size: .93rem; }
+.hf-ask pre { background: #eef4f2; color: inherit; border-radius: 10px; padding: 14px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hf-ask-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+body > .hf-ask button { font: inherit; font-weight: 650; border-radius: 10px; padding: 11px 20px; cursor: pointer; margin: 0; }
+.hf-yes { background: #14211e; color: #fff; border: 2px solid #14211e; }
+.hf-no { background: transparent; color: inherit; border: 2px solid #9db3ac; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  .hf-ask dl { grid-template-columns: 1fr; }
+  .hf-ask dd { border-top: 0; padding-top: 0; }
+}

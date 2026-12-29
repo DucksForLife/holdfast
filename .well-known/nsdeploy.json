@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "holdfast",
+      "front_man": "holdfast_planner",
+      "aliases": [
+        "holdfast",
+        "holdfast_planner"
+      ],
+      "url": "holdfast"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

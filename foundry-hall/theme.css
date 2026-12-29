@@ -1,0 +1,3 @@
+:root { --paper: #ece9e4; --ink: #211c1a; --band: #2a2523; --on-band: #f3ede6; --card: #fbf9f6; --pop: #f0692e; --on-pop: #211c1a; --round: 0px; --weight: 850; --tight: -.005em; }
+h1, h2, .mark { text-transform: uppercase; }
+:root { --assistant: #8a3412; }
