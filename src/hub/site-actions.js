@@ -51,7 +51,7 @@ const ACTIONS = [
       const yes = await ask({
         title: `Hold ${slotLabel(slot)}?`,
         sentence: "Each business keeps its slot for a few minutes, for free. Nothing is booked.",
-        rows: cells.map((c) => [c.label, `${c.option.name}. Sent to ${page().desks.get(c.desk).origin}`]),
+        rows: cells.map((c) => [c.label, `${c.option.name}. Sent to ${page().desks.get(c.desk).site}`]),
         confirm: `Hold all ${cells.length}`, decline: "Not yet",
       });
       return yes ? page().hold() : declined;
@@ -67,7 +67,7 @@ const ACTIONS = [
       if (page().plan?.phase !== "held") return page().release();
       const yes = await ask({
         title: "Let the holds go?", sentence: "Other groups can take these slots right away.",
-        rows: page().plan.legs.map((l) => [l.label, l.origin]), confirm: "Let go", decline: "Keep holding",
+        rows: page().plan.legs.map((l) => [l.label, l.site]), confirm: "Let go", decline: "Keep holding",
       });
       return yes ? page().release() : declined;
     },

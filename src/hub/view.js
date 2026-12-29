@@ -116,7 +116,7 @@ export class View {
     const { app } = this;
     $("#providers").replaceChildren(...[...app.desks.values()].map((desk) => el("li", {},
       el("a", { href: desk.url.replace(/desk\.html$/, ""), target: "_blank", rel: "noopener" }, desk.label),
-      el("small", {}, new URL(desk.url).host),
+      el("small", {}, desk.site.replace(/^https?:\/\/|\/$/g, "")),
       app.defaults.includes(desk.id) ? null : el("button", { type: "button", class: "link", onclick: () => app.removeProvider(desk.id) }, "Remove"))));
     $("#add-sample").hidden = app.desks.has(app.sample.site);
   }

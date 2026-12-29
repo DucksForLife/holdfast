@@ -7,9 +7,9 @@ const folder = process.argv[2] ?? "docs/images";
 const { profiles } = JSON.parse(await readFile(new URL("../sites.config.json", import.meta.url), "utf8"));
 const at = profiles[process.argv[3] ?? "local"];
 await mkdir(folder, { recursive: true });
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch({ channel: "chrome", args: ["--lang=en-GB"] });
 const open = async (url, size = { width: 1360, height: 850 }) => {
-  const context = await browser.newContext({ viewport: size, deviceScaleFactor: 2, reducedMotion: "reduce" });
+  const context = await browser.newContext({ viewport: size, deviceScaleFactor: 2, reducedMotion: "reduce", locale: "en-GB" });
   const page = await context.newPage();
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);

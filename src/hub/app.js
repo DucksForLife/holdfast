@@ -110,7 +110,7 @@ export class App {
     const yes = await ask({
       title: `Ask ${fresh.length === 1 ? fresh[0].label : `these ${fresh.length} businesses`}?`,
       sentence: `Holdfast will contact ${fresh.length === 1 ? "this site" : "each site"} ${purpose}. It sends dates, the group size and needs, and nothing personal.`,
-      rows: fresh.map((d) => [d.label, d.origin]),
+      rows: fresh.map((d) => [d.label, d.site]),
       confirm: "Ask them", decline: "Don't contact anyone",
     });
     if (yes) fresh.forEach((d) => this.approved.add(d.id));
@@ -219,10 +219,10 @@ export class App {
       title: `Book all ${legs.length} for ${money(this.hub.totalCents)}?`,
       sentence: `${slotLabel(this.plan.slot)}, ${this.plan.party} people. ${assess(legs).text}`,
       rows: [
-        ...legs.map((leg, i) => [`${i + 1}. ${leg.label}`, `${leg.name}, ${money(leg.priceCents)}. ${undoText(leg.terms)}. Sent to ${leg.origin}`]),
+        ...legs.map((leg, i) => [`${i + 1}. ${leg.label}`, `${leg.name}, ${money(leg.priceCents)}. ${undoText(leg.terms)}. Sent to ${leg.site}`]),
         ["Total", money(this.hub.totalCents)],
       ],
-      exact: legs.map((leg) => `confirm → ${leg.origin}\n${JSON.stringify({ key: leg.key, priceCents: leg.priceCents })}`).join("\n\n"),
+      exact: legs.map((leg) => `confirm → ${leg.site}\n${JSON.stringify({ key: leg.key, priceCents: leg.priceCents })}`).join("\n\n"),
       confirm: `Book all ${legs.length}`, decline: "Not yet",
     };
   }
@@ -255,8 +255,8 @@ export class App {
       sentence: stays.length
         ? `${stays.map((l) => l.label).join(" and ")} cannot be undone, so that booking and its cost stay with you.`
         : "Every part can still be undone for free.",
-      rows: legs.map((leg) => [leg.label, stays.includes(leg) ? `Stays booked, ${money(leg.priceCents)}` : `Undone for free. Sent to ${leg.origin}`]),
-      exact: legs.map((leg) => `undo → ${leg.origin}\n${JSON.stringify({ key: leg.key })}`).join("\n\n"),
+      rows: legs.map((leg) => [leg.label, stays.includes(leg) ? `Stays booked, ${money(leg.priceCents)}` : `Undone for free. Sent to ${leg.site}`]),
+      exact: legs.map((leg) => `undo → ${leg.site}\n${JSON.stringify({ key: leg.key })}`).join("\n\n"),
       confirm: stays.length ? "Undo the rest" : "Undo everything", decline: "Keep the plan",
     };
   }
@@ -277,7 +277,7 @@ export class App {
     return {
       title: "Ask what happened?",
       sentence: "Holdfast asks every business what is true now. If every part is still good, it finishes the booking you agreed to. If not, it undoes the rest.",
-      rows: this.plan.legs.map((leg) => [leg.label, `${leg.name}, ${money(leg.priceCents)}. ${leg.origin}`]),
+      rows: this.plan.legs.map((leg) => [leg.label, `${leg.name}, ${money(leg.priceCents)}. ${leg.site}`]),
       confirm: "Ask and finish", decline: "Not yet",
     };
   }
