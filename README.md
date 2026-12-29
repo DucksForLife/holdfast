@@ -15,7 +15,7 @@ Holdfast is an open agentic website, and a small open protocol, for that problem
 ## Try it in one minute, with no key
 
 1. Open [the planner](https://ducksforlife.github.io/holdfast/) and press **Watch one fall through**.
-2. It asks three separate business sites for free dates and holds a slot at each. Then it asks you.
+2. It asks three separate business sites for free dates and holds a slot at each. Then it asks you whether to book.
 3. Press **Book all 3**. The coach company refuses at the last moment, and the hall and the kitchen are undone. The log shows every message.
 
 Then choose another failure under **Rehearse a failure**. A business can book and lose its reply, or go silent for 25 seconds. You can even close the tab in the middle and come back.
@@ -81,7 +81,7 @@ How they use the [specification](https://github.com/cognizant-ai-labs/agentic-we
 - **Runs in the browser**, with the visitor's own model and key. There is no server.
 - **Site actions.** The assistant's tools call the same methods as the page's buttons.
 - **Agent to agent.** The planner can call each business's own agent. The hold desk handles the bookings, so a model never decides whether something was booked.
-- **Consent.** No business is contacted before the visitor agrees. Holding, booking, undoing and settling each open a dialog with the destination and the details. This covers reversible writes too.
+- **Consent.** No business is contacted until the visitor presses a button that asks for it, or agrees in a dialog. Booking, undoing and settling always open a dialog with the destination and the details. When the assistant acts, contacting and holding open one too.
 
 ## Add a desk to your own site
 
