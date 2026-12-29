@@ -29,6 +29,7 @@ await Promise.all([
     await save(page, "hub-start");
     await hold(page);
     await save(page.locator("#planner"), "planner-held");
+    await save(page.locator(".board-wrap"), "calendars");
     await page.locator(".rehearse select").selectOption({ index: 1 });
     await page.getByRole("button", { name: /^Book all/ }).click();
     await save(page, "dialog");
@@ -43,7 +44,6 @@ await Promise.all([
     await page.locator("dialog .hf-yes").click();
     await page.locator("#plan .outcome strong", { hasText: "Every part is booked" }).waitFor();
     await save(page.locator("#plan"), "plan-booked");
-    await save(page, "hub-full", { fullPage: true });
   })(),
   (async () => {
     const page = await open(at.hub, { width: 390, height: 844 });

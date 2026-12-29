@@ -1,0 +1,21 @@
+<section id="join" class="light">
+  <h2>A business joins with one page on its own site</h2>
+  <div class="two" style="grid-template-columns:900px 1fr">
+    <div class="list"><div><p class="small soft">desk.html</p><p class="code">serveDesk(new HoldDesk(business, {
+  store: new BrowserStore(business.id),
+}), {
+  callers: ["https://ducksforlife.github.io"],
+});</p></div><div><p class="small soft">agent-manifest.json</p><p class="code">"x-holdfast": {
+  "version": "0.1",
+  "desk": "./desk.html",
+  "role": "Venue"
+}</p></div></div>
+    <div class="list">
+      <div><p class="head">It keeps control</p><p>Its own calendar, prices and rules. It lists who may book.</p></div>
+      <div><p class="head">No middleman</p><p>No server, account or registry in between.</p></div>
+      <div><p class="head">Anyone can test it</p><p>Twelve checks show whether a desk keeps its promises.</p></div>
+    </div>
+  </div>
+  <div class="foot"><p>Holdfast</p><p>9</p></div>
+  <aside>A business adds one page and one entry in the manifest it already has. The protocol has seven verbs: describe, query, hold, confirm, release, undo and status. The library has no dependencies and is open source. A real business would replace the browser store with its own calendar.</aside>
+</section>

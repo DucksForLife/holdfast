@@ -15,7 +15,8 @@
     "simulate": "node scripts/simulate.mjs",
     "test:browser": "node scripts/build.mjs --profile local && node --test \"tests/e2e/*.test.mjs\"",
     "shots": "node scripts/shots.mjs",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "print": "node scripts/print.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1"

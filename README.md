@@ -117,7 +117,12 @@ npm run test:browser   # real pages in Chrome: 14 tests, about 25 seconds
 | [`src/hub/`](src/hub/) | The planner site and its agent network |
 | [`src/provider/`](src/provider/), [`src/providers/`](src/providers/) | The business site template, and the four businesses |
 | [`scripts/`](scripts/) | Build, local servers, simulation, screenshots, deploy |
+| [`docs/source/`](docs/source/) | The slides and the summary as HTML. `npm run print` makes the PDFs. |
 | [`vendor/agentic-web/`](vendor/agentic-web/) | The challenge's browser runtime and build tool, unchanged |
+
+## Checks
+
+On 29 December 2026 all five public sites passed the challenge's [conformance check](https://github.com/cognizant-ai-labs/agentic-web/tree/main/conformance). It ran without a key, so it skipped its one real model request.
 
 ## Limits
 

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Holdfast: two-page summary</title>
+<style>
+@font-face { font-family: "Bricolage"; src: url("../../src/fonts/bricolage.woff2"); font-weight: 200 800; }
+@font-face { font-family: "Atkinson"; src: url("../../src/fonts/atkinson.woff2"); font-weight: 200 800; }
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 10.4pt/1.48 "Atkinson"; color: #10211d; background: #fff; -webkit-print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 0 17mm; position: relative; overflow: hidden; }
+.page + .page { break-before: page; padding-top: 13mm; }
+h1, h2, h3, .n { font-family: "Bricolage"; font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: 33pt; line-height: 1.03; margin-top: 8mm; width: 118mm; }
+h2 { font-size: 15pt; line-height: 1.2; margin: 7.5mm 0 2.2mm; }
+h3 { font-size: 11.5pt; line-height: 1.3; }
+p + p { margin-top: 2mm; }
+a { color: inherit; }
+header { background: #0f2a26; color: #f6faf8; margin: 0 -17mm; padding: 13mm 17mm 11mm; position: relative; overflow: hidden; }
+header .brand { display: flex; align-items: center; gap: 3mm; font: 700 13pt "Bricolage"; }
+header .lead { color: #c6dcd4; width: 104mm; margin-top: 4mm; font-size: 11.5pt; line-height: 1.4; }
+header .motif { position: absolute; right: 0; top: 13mm; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 3mm; }
+.steps > div { border-top: 1mm solid #f2b01e; padding-top: 2mm; }
+figure { margin-top: 5mm; }
+figure img { width: 100%; display: block; border-radius: 3mm; }
+.side { display: grid; grid-template-columns: 133mm 1fr; gap: 6mm; align-items: center; margin-top: 7mm; }
+.side img { border: .3mm solid #cfdcd7; }
+.side figcaption { font-size: 10.4pt; color: #10211d; }
+figcaption { font-size: 9pt; color: #47605a; margin-top: 1.6mm; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+.cols h2 { margin-top: 0; }
+ul { padding-left: 4.5mm; } li + li { margin-top: 1.3mm; }
+.bars { margin-top: 3mm; display: grid; gap: 2.2mm; }
+.bars div { display: grid; grid-template-columns: 56mm 1fr; align-items: center; }
+.bars span { display: flex; align-items: center; gap: 2.5mm; font: 700 12pt "Bricolage"; }
+.bars i { height: 7mm; background: #a8321d; border-radius: 0 1.2mm 1.2mm 0; }
+.note { font-size: 9pt; color: #47605a; margin-top: 2.4mm; }
+.box { background: #e4eeeb; border-radius: 3mm; padding: 5mm 6mm; }
+.box h2 { margin-top: 0; }
+footer { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 9pt; color: #47605a; }
+.try { background: #0f2a26; color: #f6faf8; border-radius: 3mm; padding: 5mm 6mm; margin-top: 7.5mm; display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: center; }
+.try h2 { margin: 0 0 1mm; } .try a { color: #f2b01e; text-decoration: none; font-weight: 700; }
+</style></head><body>
+<div class="page">
+<header>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="Holdfast logo"><rect width="64" height="64" rx="15" fill="#1c433b"/><g stroke="#7fb6a4" stroke-width="7" stroke-linecap="round"><path d="M11 18h34M19 32h34M11 46h36"/></g><rect x="26" y="8" width="13" height="48" rx="6.5" fill="#f2b01e"/></svg>Holdfast</div>
+  <h1>Book every part of the day, or none of it.</h1>
+  <p class="lead">An open agentic website, and a small open protocol, for agents that book across independent businesses.</p>
+  <svg class="motif" width="60mm" height="62mm" viewBox="0 0 240 248" aria-hidden="true">
+    <g fill="#234a42"><rect x="20" y="26" width="48" height="48" rx="8"/><rect x="84" y="26" width="48" height="48" rx="8"/><rect x="212" y="26" width="48" height="48" rx="8"/><rect x="84" y="100" width="48" height="48" rx="8"/><rect x="148" y="100" width="48" height="48" rx="8"/><rect x="20" y="174" width="48" height="48" rx="8"/><rect x="84" y="174" width="48" height="48" rx="8"/><rect x="212" y="174" width="48" height="48" rx="8"/></g>
+    <g fill="none" stroke="#234a42" stroke-width="2"><rect x="149" y="27" width="46" height="46" rx="8"/><rect x="21" y="101" width="46" height="46" rx="8"/><rect x="213" y="101" width="46" height="46" rx="8"/><rect x="149" y="175" width="46" height="46" rx="8"/></g>
+    <rect x="77" y="12" width="62" height="224" rx="14" fill="none" stroke="#f2b01e" stroke-width="5"/>
+  </svg>
+</header>
+
+<h2>The problem</h2>
+<p>A school trip needs a hall, a coach and lunch at the same time, from three businesses that have never met. An agent that books them one after another can pay for the hall and then find that the last coach has gone. Agents can already find and call each other’s websites. What is missing is a safe way to make several bookings count as one.</p>
+
+<h2>How it works</h2>
+<div class="steps">
+  <div><h3>Hold</h3><p>Every business keeps the slot for a few minutes, for free. A hold ends by itself.</p></div>
+  <div><h3>Ask once</h3><p>One question shows every business, its price and how long it can be undone.</p></div>
+  <div><h3>Book in a safe order</h3><p>The part with no undo is booked last. If any part fails, the rest are undone.</p></div>
+</div>
+<figure><img src="../images/calendars.png" alt="Free times of three businesses on one calendar, with eight amber bars where all three are free">
+<figcaption>The live planner. Each row comes from a different business website. Amber marks the half days that suit all three.</figcaption></figure>
+
+<h2>When a reply gets lost</h2>
+<p>A business may take a booking and lose its reply on the way back. An agent that simply tries again may book twice. Holdfast treats a lost reply as unknown: it asks the business what happened, and sends no booking again until it knows. It also saves each step before sending it, so a closed tab can be settled later.</p>
+<footer><span>Built for the Open Agentic Web Challenge</span><span>1 of 2</span></footer>
+</div>
+
+<div class="page">
+<div class="cols">
+  <div><h2>What is built</h2><ul>
+    <li><b>A planner</b> with two agents. One finds and holds. Only the other can book, undo or settle.</li>
+    <li><b>Four business sites</b>, each with its own agent, prices, calendar and hold desk. The businesses are made up.</li>
+    <li><b>A check page</b> that runs 12 tests against any hold desk.</li>
+    <li><b>A library</b> with no dependencies, so another site can add a desk with one page.</li></ul></div>
+  <div><h2>On the open agentic web</h2><ul>
+    <li>Every site publishes a manifest and a portable agent network that other sites can call.</li>
+    <li>Everything runs in the visitor’s browser, with their own model key. There is no server.</li>
+    <li>The assistant’s tools press the same buttons as the visitor.</li>
+    <li>No business is contacted, and nothing is held or booked, until the visitor agrees.</li></ul></div>
+</div>
+
+<h2>Does it help?</h2>
+<p>We ran 10,000 simulated trips with the same faults for each way of booking. These trips ended half booked:</p>
+<div class="bars">
+  <div>One after another<span><i style="width:86mm"></i>14.4%</span></div>
+  <div>One after another, then cancel<span><i style="width:61mm"></i>10.2%</span></div>
+  <div>Holdfast<span><i style="width:.7mm;background:#1c6a49"></i>0%</span></div>
+</div>
+<p class="note">Assumed for each business: a 5% chance that the slot is taken first, 1% that a booking is refused and 2% that a reply is lost. These are assumptions, not measurements of real businesses. Holdfast also completed the most trips: 83.2%, against 79.8% and 78.3%.</p>
+
+<figure class="side"><img src="../images/refused.png" alt="A plan after a refusal: the hall and kitchen are undone, the coach refused, and there is nothing to pay">
+<figcaption>The coach company refuses at the last moment. The hall and the kitchen are undone, and there is nothing to pay.</figcaption></figure>
+
+<div class="cols" style="margin-top:7mm">
+  <div class="box"><h2>What we checked</h2><p>All five public sites pass the challenge’s conformance check, run on 29 December 2026. The project’s own 40 tests also pass. These checks use a scripted model, so they do not show how well a real one plans.</p></div>
+  <div class="box"><h2>What it cannot promise</h2><p>If two parts have no undo, a plan can still end half booked. Holdfast warns before the visitor agrees, and afterwards names what is left. The demo takes no real bookings or payments.</p></div>
+</div>
+
+<div class="try"><div><h2>Watch one fall through</h2><p>Open the site and press the first button. No key needed.</p></div>
+<p><a href="https://ducksforlife.github.io/holdfast/">ducksforlife.github.io/holdfast</a><br><a href="https://github.com/DucksForLife/holdfast">github.com/DucksForLife/holdfast</a></p></div>
+<footer><span>Built for the Open Agentic Web Challenge</span><span>2 of 2</span></footer>
+</div>
+</body></html>
